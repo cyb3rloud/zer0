@@ -1,0 +1,7 @@
+name = "subdomain"
+description = "Subdomain enumeration only"
+
+[[steps]]
+tool = "subfinder"
+args = ["-d", "{target}", "-silent"]
+output = "subfinder.txt"

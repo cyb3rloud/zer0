@@ -1,0 +1,7 @@
+name = "network"
+description = "Host discovery and service/version scan against a target or CIDR"
+
+[[steps]]
+tool = "nmap"
+args = ["-sV", "-oN", "-", "{target}"]
+output = "nmap.txt"

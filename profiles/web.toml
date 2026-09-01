@@ -1,0 +1,19 @@
+name = "web"
+description = "Subdomain enum -> live-host probing -> nuclei scan"
+
+[[steps]]
+tool = "subfinder"
+args = ["-d", "{target}", "-silent"]
+output = "subfinder.txt"
+
+[[steps]]
+tool = "httpx"
+args = ["-l", "{prev_output}", "-silent"]
+output = "httpx.txt"
+requires_prev = true
+
+[[steps]]
+tool = "nuclei"
+args = ["-l", "{prev_output}", "-silent"]
+output = "nuclei.txt"
+requires_prev = true
