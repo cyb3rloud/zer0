@@ -8,7 +8,7 @@ recorded findings into a Markdown report.
 
 > **Status:** Right now this is a recon automation and engagement-management
 > CLI, **not yet a full pentest harness**. The agent loop and model integration
-> needed to drive it as a harness are planned for later.
+> needed to drive it as a harness are in the works.
 
 Engagement data (client folders) is **not** meant to live inside this repo —
 run `harness new` from wherever you keep client work. This repo is just the
