@@ -1,9 +1,14 @@
 # pentest-harness
 
-A personal CLI harness for pentest/VAPT engagements: scaffold a consistent
-per-client folder structure, track in/out-of-scope targets so recon tooling
-never touches something it shouldn't, run recon tool pipelines with a logged
-audit trail, and turn recorded findings into a Markdown report.
+A personal CLI tool for automating recon workflows and engagement bookkeeping
+during pentest/VAPT work: scaffold a consistent per-client folder structure,
+track in/out-of-scope targets so recon tooling never touches something it
+shouldn't, run chained recon tool pipelines with a logged audit trail, and turn
+recorded findings into a Markdown report.
+
+> **Status:** Right now this is a recon automation and engagement-management
+> CLI, **not yet a full pentest harness**. The agent loop and model integration
+> needed to drive it as a harness are planned for later.
 
 Engagement data (client folders) is **not** meant to live inside this repo —
 run `harness new` from wherever you keep client work. This repo is just the
@@ -82,6 +87,12 @@ of forcing multi-line writeups through CLI flags.
 `report generate` reads every finding under `findings/`, sorts
 Critical → Info, and writes a Markdown report under `report/`. Pipe the
 result through `pandoc` if you need docx/pdf.
+
+## Roadmap
+
+- Add an execution loop and model integration on top of the existing scope
+  checks, recon pipelines, and manifest logging to evolve this into a full
+  pentest harness.
 
 ## Not in v1
 
